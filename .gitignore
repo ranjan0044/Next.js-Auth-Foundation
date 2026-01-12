@@ -1,0 +1,60 @@
+# ================================
+# Node & Package Managers
+# ================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ================================
+# Next.js build output
+# ================================
+.next/
+out/
+
+# ================================
+# Environment variables (CRITICAL)
+# ================================
+.env
+.env.local
+.env.development
+.env.production
+.env.*.local
+
+# ================================
+# Prisma
+# ================================
+# Prisma client is generated, but safe to keep
+# Do NOT ignore prisma/schema.prisma
+# Do NOT ignore prisma/migrations
+
+# ================================
+# OS / Editor junk
+# ================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ================================
+# Logs
+# ================================
+logs/
+*.log
+
+# ================================
+# Temporary / personal files
+# ================================
+Development Process.txt
+Folder Ark.txt
+
+# ================================
+# VS Code (optional)
+# ================================
+.vscode/
+!.vscode/extensions.json
+
+# ================================
+# TypeScript build info
+# ================================
+*.tsbuildinfo

@@ -1,0 +1,83 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/*
+  CORE MODELS
+*/
+
+model Shop {
+  id        String   @id @default(uuid())
+  name      String
+  gstin     String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  users     User[]
+  modules   ShopModule[]
+  relations ShopRelation[] @relation("OwnerShop")
+  relatedTo ShopRelation[] @relation("RelatedShop")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  shopId    String
+  email     String   @unique
+  password  String
+  role      Role     @default(OWNER)
+  createdAt DateTime @default(now())
+
+  shop      Shop     @relation(fields: [shopId], references: [id])
+}
+
+model ShopRelation {
+  id            String        @id @default(uuid())
+  shopId        String
+  relatedShopId String
+  type          RelationType
+  createdAt     DateTime      @default(now())
+
+  shop          Shop @relation("OwnerShop", fields: [shopId], references: [id])
+  relatedShop   Shop @relation("RelatedShop", fields: [relatedShopId], references: [id])
+
+  @@unique([shopId, relatedShopId, type])
+}
+
+model Module {
+  id        String   @id
+  name      String
+  createdAt DateTime @default(now())
+
+  shops     ShopModule[]
+}
+
+model ShopModule {
+  id        String   @id @default(uuid())
+  shopId    String
+  moduleId  String
+  enabled   Boolean  @default(true)
+  enabledAt DateTime @default(now())
+
+  shop      Shop   @relation(fields: [shopId], references: [id])
+  module    Module @relation(fields: [moduleId], references: [id])
+
+  @@unique([shopId, moduleId])
+}
+
+enum Role {
+  OWNER
+  STAFF
+}
+
+enum RelationType {
+  DEALER
+  CUSTOMER
+}
